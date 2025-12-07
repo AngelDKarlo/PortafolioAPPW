@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Archivos Web</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- SheetJS para Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Mammoth.js para Word -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 Visualizador de Archivos Web</h1>
+            <p class="subtitle">Soporta PDF, Word (.docx) y Excel (.xlsx, .xls)</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📤</div>
+                <p>Arrastra un archivo aquí o haz clic para seleccionar</p>
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.xls,.xlsx" style="display: none;">
+                <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+                    Seleccionar Archivo
+                </button>
+            </div>
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <p><strong>Archivo:</strong> <span id="fileName"></span></p>
+                <p><strong>Tamaño:</strong> <span id="fileSize"></span></p>
+                <p><strong>Tipo:</strong> <span id="fileType"></span></p>
+            </div>
+        </div>
+
+        <div class="controls" id="controls" style="display: none;">
+            <button class="btn" onclick="location.reload()">🔄 Cargar Otro Archivo</button>
+            <button class="btn" id="downloadBtn">💾 Descargar</button>
+            <button class="btn" id="printBtn">🖨️ Imprimir</button>
+            <div class="zoom-controls" id="zoomControls" style="display: none;">
+                <button class="btn-small" onclick="zoomOut()">-</button>
+                <span id="zoomLevel">100%</span>
+                <button class="btn-small" onclick="zoomIn()">+</button>
+            </div>
+        </div>
+
+        <div class="viewer-container" id="viewerContainer" style="display: none;">
+            <!-- PDF Viewer -->
+            <div id="pdfViewer" class="viewer" style="display: none;">
+                <div class="pdf-controls">
+                    <button onclick="prevPage()">⬅️ Anterior</button>
+                    <span>Página <span id="pageNum"></span> de <span id="pageCount"></span></span>
+                    <button onclick="nextPage()">➡️ Siguiente</button>
+                </div>
+                <canvas id="pdfCanvas"></canvas>
+            </div>
+
+            <!-- Word Viewer -->
+            <div id="wordViewer" class="viewer" style="display: none;">
+                <div class="document-content" id="wordContent"></div>
+            </div>
+
+            <!-- Excel Viewer -->
+            <div id="excelViewer" class="viewer" style="display: none;">
+                <div class="excel-tabs" id="excelTabs"></div>
+                <div class="excel-content" id="excelContent"></div>
+            </div>
+
+            <!-- Error Display -->
+            <div id="errorDisplay" class="error" style="display: none;"></div>
+        </div>
+
+        <footer>
+            <p>Desarrollado con ❤️ | Soporta múltiples formatos de archivos</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

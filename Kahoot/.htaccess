@@ -1,0 +1,36 @@
+# Configuración Apache para Kahoot
+
+# Habilitar mod_rewrite si está disponible
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# Proteger archivos sensibles
+<FilesMatch "\.(json)$">
+    # Permitir solo acceso desde PHP
+    Order Deny,Allow
+    Deny from all
+    Allow from 127.0.0.1
+</FilesMatch>
+
+# Configuración de tipos MIME
+AddType application/json .json
+
+# Configuración de caché para recursos estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+# Configuración de compresión
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Prevenir listado de directorios
+Options -Indexes
+
+# Página de error personalizada
+ErrorDocument 404 /AplicacionesWeb/Kahoot/index.html

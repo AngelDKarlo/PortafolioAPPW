@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Kahoot</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="btn-back">← Volver</a>
+            <h1>Crear Nuevo Kahoot</h1>
+        </div>
+
+        <div class="form-container">
+            <div class="kahoot-info">
+                <label for="kahoot-titulo">Título del Kahoot:</label>
+                <input type="text" id="kahoot-titulo" placeholder="Ej: Historia de México" required>
+                
+                <label for="kahoot-descripcion">Descripción:</label>
+                <textarea id="kahoot-descripcion" placeholder="Breve descripción del kahoot..." rows="3"></textarea>
+            </div>
+
+            <div class="questions-section">
+                <h2>Preguntas <span id="question-count">(0)</span></h2>
+                
+                <div id="questions-list"></div>
+
+                <button class="btn btn-add" id="add-question-btn">
+                    <span>+</span> Agregar Pregunta
+                </button>
+            </div>
+
+            <div class="create-actions">
+                <button class="btn btn-cancel" id="cancel-btn">Cancelar</button>
+                <button class="btn btn-create" id="create-kahoot-btn">Crear Kahoot</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar pregunta -->
+    <div id="question-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Agregar Pregunta</h2>
+            
+            <div class="modal-form">
+                <label for="question-text">Pregunta:</label>
+                <input type="text" id="question-text" placeholder="Escribe la pregunta aquí..." required>
+
+                <label>Respuestas:</label>
+                <div class="answers-grid">
+                    <div class="answer-item" data-color="red">
+                        <input type="text" class="answer-input" placeholder="Respuesta 1" data-answer="1">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="correct-checkbox" data-answer="1">
+                            <span>Correcta</span>
+                        </label>
+                    </div>
+                    <div class="answer-item" data-color="blue">
+                        <input type="text" class="answer-input" placeholder="Respuesta 2" data-answer="2">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="correct-checkbox" data-answer="2">
+                            <span>Correcta</span>
+                        </label>
+                    </div>
+                    <div class="answer-item" data-color="yellow">
+                        <input type="text" class="answer-input" placeholder="Respuesta 3" data-answer="3">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="correct-checkbox" data-answer="3">
+                            <span>Correcta</span>
+                        </label>
+                    </div>
+                    <div class="answer-item" data-color="green">
+                        <input type="text" class="answer-input" placeholder="Respuesta 4" data-answer="4">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="correct-checkbox" data-answer="4">
+                            <span>Correcta</span>
+                        </label>
+                    </div>
+                </div>
+
+                <label for="time-limit">Tiempo límite (segundos):</label>
+                <select id="time-limit">
+                    <option value="20">20 segundos</option>
+                    <option value="30" selected>30 segundos</option>
+                    <option value="60">60 segundos</option>
+                    <option value="90">90 segundos</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button class="btn btn-cancel" id="cancel-question-btn">Cancelar</button>
+                    <button class="btn btn-save" id="save-question-btn">Guardar Pregunta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para mostrar código -->
+    <div id="code-modal" class="modal">
+        <div class="modal-content code-modal-content">
+            <h2>¡Kahoot Creado Exitosamente!</h2>
+            <p>Comparte este código con tus jugadores:</p>
+            <div class="code-display" id="kahoot-code">123456</div>
+            <p class="code-instructions">Los jugadores pueden usar este código en la página "Unirse con Código"</p>
+            <button class="btn btn-primary" id="close-code-btn">Entendido</button>
+        </div>
+    </div>
+
+    <script src="js/crear-kahoot.js"></script>
+</body>
+</html>

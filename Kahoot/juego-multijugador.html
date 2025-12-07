@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jugando - Kahoot Multijugador</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- Pantalla de juego -->
+        <div id="game-screen" class="game-screen">
+            <div class="game-header-multi">
+                <div class="game-info">
+                    <span id="question-counter">Pregunta 1/10</span>
+                    <span id="player-name-display">Jugador</span>
+                </div>
+                <div class="points-display">
+                    <span id="current-points">0</span> pts
+                </div>
+            </div>
+
+            <div class="question-container-multi">
+                <div class="timer-bar" id="timer-bar"></div>
+                <div class="timer-circle" id="timer-circle">30</div>
+                <h2 class="question-text-multi" id="question-text">Cargando pregunta...</h2>
+            </div>
+
+            <div class="answers-grid" id="answers-grid">
+                <button class="answer-btn answer-red" data-respuesta-id="1">
+                    <div class="answer-shape">▲</div>
+                    <div class="answer-text" id="answer-1">Respuesta 1</div>
+                </button>
+                <button class="answer-btn answer-blue" data-respuesta-id="2">
+                    <div class="answer-shape">⬡</div>
+                    <div class="answer-text" id="answer-2">Respuesta 2</div>
+                </button>
+                <button class="answer-btn answer-yellow" data-respuesta-id="3">
+                    <div class="answer-shape">●</div>
+                    <div class="answer-text" id="answer-3">Respuesta 3</div>
+                </button>
+                <button class="answer-btn answer-green" data-respuesta-id="4">
+                    <div class="answer-shape">■</div>
+                    <div class="answer-text" id="answer-4">Respuesta 4</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pantalla de resultado de pregunta -->
+        <div id="result-screen" class="result-screen" style="display: none;">
+            <div class="result-icon" id="result-icon">✓</div>
+            <h2 id="result-title">¡Correcto!</h2>
+            <div class="points-earned" id="points-earned">+1500 puntos</div>
+            <div class="leaderboard-mini">
+                <h3>Tu posición</h3>
+                <div id="player-position">
+                    <span class="position-number" id="position-num">1</span>
+                    <span class="position-text">de <span id="total-players">5</span></span>
+                </div>
+                <div class="total-points" id="total-points-display">2500 puntos totales</div>
+            </div>
+            <p class="waiting-next">Esperando siguiente pregunta...</p>
+        </div>
+
+        <!-- Pantalla de resultados finales -->
+        <div id="final-screen" class="final-screen" style="display: none;">
+            <h1>¡Juego Terminado!</h1>
+            <div class="final-position">
+                <div class="position-medal" id="final-medal">🏆</div>
+                <h2 id="final-position-text">1er Lugar</h2>
+                <div class="final-points" id="final-points">5000 puntos</div>
+            </div>
+            <div class="final-leaderboard">
+                <h3>Clasificación Final</h3>
+                <div id="final-leaderboard-list"></div>
+            </div>
+            <button class="btn btn-primary btn-large" onclick="window.location.href='index.html'">
+                Volver al Inicio
+            </button>
+        </div>
+    </div>
+
+    <script src="js/juego-multijugador.js"></script>
+</body>
+</html>

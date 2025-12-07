@@ -1,0 +1,5 @@
+# Directorio de archivos subidos
+
+Este directorio almacena los archivos que los usuarios cargan al servidor.
+
+**Nota:** Los archivos se guardan con un nombre único generado por el servidor para evitar conflictos.

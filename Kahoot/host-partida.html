@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Partida - Kahoot</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="btn-back">← Volver</a>
+            <h1>Crear Partida Multijugador</h1>
+        </div>
+
+        <div class="host-container">
+            <!-- Seleccionar Kahoot -->
+            <div id="select-kahoot-section" class="host-section">
+                <h2>Selecciona un Kahoot</h2>
+                <div id="kahoots-list" class="kahoots-grid"></div>
+                <p class="help-text">O ingresa un código manualmente:</p>
+                <div class="manual-code">
+                    <input type="text" id="manual-code" placeholder="Código de 6 dígitos" maxlength="6">
+                    <button class="btn btn-primary" id="use-manual-code-btn">Usar Código</button>
+                </div>
+            </div>
+
+            <!-- Sala de Espera -->
+            <div id="waiting-room-section" class="host-section" style="display: none;">
+                <div class="game-pin-display">
+                    <h2>PIN del Juego</h2>
+                    <div class="pin-code" id="game-pin">------</div>
+                    <p class="pin-instructions">Los jugadores deben ingresar este PIN en "Unirse"</p>
+                </div>
+
+                <div class="kahoot-info-display">
+                    <h3 id="kahoot-title-display">Título del Kahoot</h3>
+                    <p id="kahoot-questions-count">0 preguntas</p>
+                </div>
+
+                <div class="players-section">
+                    <h3>Jugadores Conectados (<span id="players-count">0</span>)</h3>
+                    <div id="players-list" class="players-grid">
+                        <p class="no-players">Esperando jugadores...</p>
+                    </div>
+                </div>
+
+                <div class="host-actions">
+                    <button class="btn btn-cancel" id="cancel-game-btn">Cancelar Partida</button>
+                    <button class="btn btn-create" id="start-game-btn" disabled>
+                        Iniciar Juego (<span id="min-players">0</span>/1 mínimo)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Juego en Curso -->
+            <div id="game-in-progress-section" class="host-section" style="display: none;">
+                <div class="current-question-display">
+                    <h2>Pregunta <span id="current-q-num">1</span> de <span id="total-q-num">10</span></h2>
+                    <div class="question-text-large" id="current-question-text">Pregunta...</div>
+                    <div class="timer-big" id="timer-big">30</div>
+                </div>
+
+                <div class="answers-display-grid">
+                    <div class="answer-display answer-red">
+                        <div class="answer-shape-display">▲</div>
+                        <div class="answer-text-display" id="answer-display-1">Respuesta 1</div>
+                        <div class="answer-count" id="answer-count-1">0</div>
+                    </div>
+                    <div class="answer-display answer-blue">
+                        <div class="answer-shape-display">⬡</div>
+                        <div class="answer-text-display" id="answer-display-2">Respuesta 2</div>
+                        <div class="answer-count" id="answer-count-2">0</div>
+                    </div>
+                    <div class="answer-display answer-yellow">
+                        <div class="answer-shape-display">●</div>
+                        <div class="answer-text-display" id="answer-display-3">Respuesta 3</div>
+                        <div class="answer-count" id="answer-count-3">0</div>
+                    </div>
+                    <div class="answer-display answer-green">
+                        <div class="answer-shape-display">■</div>
+                        <div class="answer-text-display" id="answer-display-4">Respuesta 4</div>
+                        <div class="answer-count" id="answer-count-4">0</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="next-question-btn" style="display: none;">
+                    Siguiente Pregunta
+                </button>
+
+                <div class="leaderboard-section" id="leaderboard-section" style="display: none;">
+                    <h3>Clasificación</h3>
+                    <div id="leaderboard-list"></div>
+                </div>
+            </div>
+
+            <!-- Resultados Finales -->
+            <div id="final-results-section" class="host-section" style="display: none;">
+                <h2>¡Juego Terminado!</h2>
+                <h3>🏆 Podio Final 🏆</h3>
+                <div id="final-podium"></div>
+                <button class="btn btn-primary btn-large" onclick="window.location.href='index.html'">
+                    Crear Nueva Partida
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/host-partida.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+<body>
+    <h1>Calculadora</h1>
+    <div class="Botones">
+        <div class="Pantalla" id="pantalla"></div>
+        <div class="Fila1">
+            <button onclick="Calcular()">=</button>
+            <button onclick="agregarOpeador()" value="+">+</button>
+            <button onclick="agregarOpeador()" value="-">-</button>
+            <button onclick="agregarOpeador()" value="*">*</button>
+            <button onclick="agregarOpeador()" value="/">/</button>  
+        </div>
+        <div class="Fila2">
+            <button onclick="agregarNumero()" value="7">7</button>
+            <button onclick="agregarNumero()" value="8">8</button> 
+            <button onclick="agregarNumero()" value="9">9</button>
+            <button onclick="agregarNumero()" value="0">0</button>
+        </div>
+        <div class="Fila3">
+            <button onclick="agregarNumero()" value="4">4</button>
+            <button onclick="agregarNumero()" value="5">5</button>
+            <button onclick="agregarNumero()" value="6">6</button>
+        </div>
+        <div class="Fila4">
+            <button onclick="agregarNumero()" value="1">1</button>
+            <button onclick="agregarNumero()" value="2">2</button>
+            <button onclick="agregarNumero()" value="3">3</button>
+        </div>
+    </div>
+    
+    <h2 id="resultado">Resultado: </h2>
+
+    <script src="script.js"></script>
+</body>
+</html>

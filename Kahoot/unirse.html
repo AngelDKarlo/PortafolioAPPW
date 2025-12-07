@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unirse al Kahoot</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="btn-back">← Volver</a>
+            <h1>Unirse al Kahoot</h1>
+        </div>
+
+        <div class="join-container">
+            <div class="join-card">
+                <div class="join-icon-large">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" fill="#fff"/>
+                    </svg>
+                </div>
+                
+                <h2>Ingresa el PIN de la Partida</h2>
+                <p>Obtén el PIN de 6 dígitos del host</p>
+
+                <div class="code-input-container">
+                    <input type="text" id="game-code" placeholder="PIN de la partida" maxlength="6" autocomplete="off">
+                    <div id="code-error" class="error-message"></div>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="join-btn">Verificar PIN</button>
+
+                <div class="name-section" id="name-section" style="display: none;">
+                    <h3>¡PIN Válido!</h3>
+                    <p id="kahoot-title">Título del Kahoot</p>
+                    
+                    <label for="player-name">Tu nombre:</label>
+                    <input type="text" id="player-name" placeholder="Escribe tu nombre" maxlength="20">
+                    
+                    <button class="btn btn-secondary btn-large" id="start-game-btn">Unirse a la Partida</button>
+                </div>
+
+                <!-- Sala de espera -->
+                <div class="waiting-section" id="waiting-section" style="display: none;">
+                    <div class="waiting-animation">
+                        <div class="spinner"></div>
+                    </div>
+                    <h3>Esperando al host...</h3>
+                    <p id="players-waiting">0 jugadores conectados</p>
+                    <div id="players-list-waiting" class="players-list-small"></div>
+                    <p class="waiting-text">El juego comenzará pronto</p>
+                    <button class="btn btn-cancel" id="leave-game-btn">Salir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/unirse.js"></script>
+</body>
+</html>

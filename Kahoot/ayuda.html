@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - Kahoot</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .help-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .help-container h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        .help-section {
+            margin-bottom: 30px;
+        }
+        .help-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .help-section p, .help-section li {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .help-section ol, .help-section ul {
+            margin-left: 20px;
+        }
+        .code-example {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .tip {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="btn-back">← Volver</a>
+            <h1>Centro de Ayuda</h1>
+        </div>
+
+        <div class="help-container">
+            <h1>📚 Guía de Uso del Sistema Kahoot</h1>
+
+            <div class="help-section">
+                <h2>🎯 ¿Qué es este sistema?</h2>
+                <p>Este es un sistema de cuestionarios interactivos similar a Kahoot, donde puedes:</p>
+                <ul>
+                    <li>Crear tus propios cuestionarios con preguntas y respuestas</li>
+                    <li>Compartir un código único con tus amigos o estudiantes</li>
+                    <li>Jugar respondiendo preguntas y ganar puntos por velocidad y precisión</li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h2>✏️ Cómo Crear un Kahoot</h2>
+                <ol>
+                    <li>Haz clic en <strong>"Crear Kahoot"</strong> desde la página principal</li>
+                    <li>Escribe un <strong>título</strong> para tu cuestionario (obligatorio)</li>
+                    <li>Agrega una <strong>descripción</strong> opcional</li>
+                    <li>Haz clic en <strong>"+ Agregar Pregunta"</strong></li>
+                    <li>En el modal que aparece:
+                        <ul>
+                            <li>Escribe tu pregunta</li>
+                            <li>Llena al menos 2 respuestas (máximo 4)</li>
+                            <li>Marca cuál(es) son las respuestas correctas</li>
+                            <li>Selecciona el tiempo límite (20-90 segundos)</li>
+                        </ul>
+                    </li>
+                    <li>Haz clic en <strong>"Guardar Pregunta"</strong></li>
+                    <li>Repite los pasos 4-6 para agregar más preguntas</li>
+                    <li>Cuando termines, haz clic en <strong>"Crear Kahoot"</strong></li>
+                    <li>Se generará un <strong>código de 6 dígitos</strong> - ¡guárdalo!</li>
+                </ol>
+
+                <div class="tip">
+                    <strong>💡 Consejo:</strong> Puedes eliminar preguntas haciendo clic en la X roja que aparece en cada pregunta.
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>🎮 Cómo Jugar</h2>
+                <ol>
+                    <li>Haz clic en <strong>"Unirse con Código"</strong> desde la página principal</li>
+                    <li>Ingresa el código de 6 dígitos que te compartieron</li>
+                    <li>Haz clic en <strong>"Unirse"</strong></li>
+                    <li>Si el código es válido, escribe tu <strong>nombre</strong></li>
+                    <li>Haz clic en <strong>"Comenzar Juego"</strong></li>
+                    <li>Responde cada pregunta haciendo clic en la opción correcta</li>
+                    <li>¡Responde rápido para ganar más puntos!</li>
+                </ol>
+
+                <div class="tip">
+                    <strong>💡 Consejo:</strong> Cada pregunta tiene un temporizador. Cuanto más rápido respondas correctamente, más puntos ganas.
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>⭐ Sistema de Puntuación</h2>
+                <p>El sistema de puntuación funciona de la siguiente manera:</p>
+                <ul>
+                    <li><strong>Respuesta Correcta:</strong> 1,000 puntos base</li>
+                    <li><strong>Bonus por Velocidad:</strong> Hasta 1,000 puntos adicionales</li>
+                    <li><strong>Respuesta Incorrecta:</strong> 0 puntos</li>
+                    <li><strong>Sin responder:</strong> 0 puntos</li>
+                </ul>
+
+                <div class="code-example">
+                    <strong>Ejemplo:</strong><br>
+                    • Si respondes en 30/30 segundos: 1,000 + 1,000 = 2,000 puntos<br>
+                    • Si respondes en 15/30 segundos: 1,000 + 500 = 1,500 puntos<br>
+                    • Si respondes en 3/30 segundos: 1,000 + 100 = 1,100 puntos
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>🎨 Colores de las Respuestas</h2>
+                <p>Cada respuesta tiene un color y forma distintiva:</p>
+                <ul>
+                    <li>🔺 <strong style="color: #e74c3c;">Rojo - Triángulo</strong></li>
+                    <li>⬡ <strong style="color: #3498db;">Azul - Hexágono</strong></li>
+                    <li>⚫ <strong style="color: #f39c12;">Amarillo - Círculo</strong></li>
+                    <li>⬛ <strong style="color: #2ecc71;">Verde - Cuadrado</strong></li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h2>📊 Estadísticas Finales</h2>
+                <p>Al terminar el juego verás:</p>
+                <ul>
+                    <li><strong>Puntuación Final:</strong> Total de puntos acumulados</li>
+                    <li><strong>Respuestas Correctas:</strong> Número de aciertos</li>
+                    <li><strong>Precisión:</strong> Porcentaje de respuestas correctas</li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h2>🔧 Solución de Problemas</h2>
+                
+                <h3>El código no existe:</h3>
+                <ul>
+                    <li>Verifica que el código esté escrito correctamente</li>
+                    <li>Asegúrate de que sea un código de 6 dígitos</li>
+                    <li>Confirma con quien creó el kahoot que el código es correcto</li>
+                </ul>
+
+                <h3>No puedo crear un kahoot:</h3>
+                <ul>
+                    <li>Asegúrate de escribir un título</li>
+                    <li>Debes agregar al menos una pregunta</li>
+                    <li>Cada pregunta debe tener al menos 2 respuestas</li>
+                    <li>Cada pregunta debe tener al menos una respuesta correcta</li>
+                </ul>
+
+                <h3>El juego no carga:</h3>
+                <ul>
+                    <li>Verifica que XAMPP esté corriendo</li>
+                    <li>Recarga la página</li>
+                    <li>Intenta unirte nuevamente con el código</li>
+                </ul>
+
+                <div class="warning">
+                    <strong>⚠️ Importante:</strong> Si encuentras algún error, revisa la consola del navegador (presiona F12) para ver más detalles.
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>🎓 Para Profesores</h2>
+                <p>Este sistema es ideal para:</p>
+                <ul>
+                    <li>Evaluaciones rápidas en clase</li>
+                    <li>Repasos interactivos antes de exámenes</li>
+                    <li>Actividades de integración grupal</li>
+                    <li>Verificar comprensión de temas</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Sugerencia:</strong> Puedes proyectar la pantalla mientras los estudiantes juegan en sus dispositivos, creando una experiencia más interactiva.
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>🚀 Código de Prueba</h2>
+                <p>¿Quieres probar el sistema rápidamente? Usa este código de ejemplo:</p>
+                
+                <div class="code-example">
+                    <strong>Código:</strong> 123456<br>
+                    <strong>Título:</strong> Cultura General - Demo<br>
+                    <strong>Preguntas:</strong> 5 preguntas sobre cultura general
+                </div>
+
+                <p>¡Ingresa este código en "Unirse con Código" para jugar!</p>
+            </div>
+
+            <div class="help-section">
+                <h2>📞 Soporte</h2>
+                <p>Para más información técnica, revisa el archivo <strong>README.md</strong> en la carpeta del proyecto.</p>
+                <p>Para una guía de inicio rápido, revisa el archivo <strong>INICIO-RAPIDO.md</strong></p>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="index.html" class="btn btn-primary">Volver al Inicio</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
